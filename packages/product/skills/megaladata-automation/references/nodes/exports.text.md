@@ -49,5 +49,5 @@ NULL, an empty value, `%Name%`, and a path outside the folder are refused before
 
 Execute returns `output.file_artifacts` with the file size and SHA-256; there are no data ports:
 `read:{ports:[]}`. Compare the destination and format with the task; Done and Close do not confirm the file.
-Do not download the result again through the server source cache; save the package and report the result.
+Do not download the result again through the server source cache; report the result.
 <!-- /mode -->

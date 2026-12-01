@@ -47,5 +47,4 @@ port 1 contains the datetime bounds and BoundsDataType=2. The original NULL is k
 and the number, caption, bounds, and OutOfBins are NULL; BinsID contains the name of the selected field, open=false.
 
 Use this node for numeric tiles as well, without Calculator or JavaScript.
-Saving the node does not save the package: at the end call `package.save_checkpoint`.
 <!-- /mode -->

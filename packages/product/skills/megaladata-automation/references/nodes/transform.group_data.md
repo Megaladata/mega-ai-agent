@@ -21,7 +21,7 @@ Variant mode: 10/3.5/"text" → real 3.5; 1/1.0/"1" → integer 1; do not genera
 
 In the same node, `first`/`last` is the first or last value in the source order, including an extreme NULL; `only` is the single distinct value (repeats are allowed), otherwise NULL; `concat` is the list without NULL, empty text is kept, and completely NULL → an empty string. For first/last/only the input is integer/string/real/boolean/datetime/variant; the type is kept. For concat, only integer/string → string. Do not sort the input before first/last.
 
-Only `concat` requires `concat: {separator: "|", wrapper: "\"", unique: false, order: "none"}`. `wrapper`: an empty string, a double quote, or a single quote; for numbers without a wrapper, use empty. `none` keeps the order, and `ASC`/`DESC` sort the values; `unique:true` removes repeats. Settings of one field. For several states, reconfigure the same node with the complete keys, measures, and input 0; after each Execute, read the whole result and a separate CSV. Save stores the final state.
+Only `concat` requires `concat: {separator: "|", wrapper: "\"", unique: false, order: "none"}`. `wrapper`: an empty string, a double quote, or a single quote; for numbers without a wrapper, use empty. `none` keeps the order, and `ASC`/`DESC` sort the values; `unique:true` removes repeats. Settings of one field. For several states, reconfigure the same node with the complete keys, measures, and input 0; after each Execute, verify the port summary and export a separate CSV if requested.
 
 ## Cache and sorting
 

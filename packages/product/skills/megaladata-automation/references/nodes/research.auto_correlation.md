@@ -24,7 +24,7 @@ and repeat the same existing node with a new operation_id.
 A series of at least two finite nonempty values with positive
 variance is supported. An empty input is not supported: the node refuses before execution. NULL causes
 the refusal "The data contain empty values"; keep NULL, and do not substitute zero.
-On any error, show the user its text verbatim, save the package, and do not
+On any error, show the user its text verbatim and do not
 export the old result: the previous table is not the new result.
 The frequency domain, PACF, and several series are not supported yet.
 

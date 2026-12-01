@@ -54,7 +54,7 @@ CSV: `exports.text` / `delimited`, `parameters.header:"names"`, unless the user 
 
 After the source changes, execute the same node and check the fresh five results.
 The Train node command was observed; a separate mode that applies a saved model
-is not confirmed and is not supported by this mode. Save the package after the reads.
+is not confirmed and is not supported by this mode.
 If the effect is unknown, do not repeat the run; read the operation state first.
 
 Readback returns the mode and the names, types, and kinds of the input fields; output schemas

@@ -19,5 +19,5 @@ Explicit sizes and seed; repeat on the same source and seed. For stratified and 
 
 Choose `megaladata_dock_node_apply`, `preprocessing.sampling`, `mode:"uniform"`, `parameters:{count:6,seed:42,group_size_rows:1}`. The group size in rows is separate from the sample size. For `preprocessing.data_partition` use `parameters:{train_count:6,test_count:4,seed:42,train_group_size_rows:1,test_group_size_rows:1}`; read ports `[0,1,2]` (combined/train/test). Test-set priority: `test_priority:true,test_priority_position:"beginning"` or `"end"`. On an existing node pass only the changes; omitted settings are kept.
 
-Use `finish:"execute"`. Repeat the same node with the same source, seed, and group sizes. Check the full values and types of every port. Do not promise class quotas or a generator formula. Export the requested CSVs and save the package after configuration.
+Use `finish:"execute"`. Repeat the same node with the same source, seed, and group sizes. Check the full values and types of every port. Do not promise class quotas or a generator formula. Export the requested CSVs.
 <!-- /mode -->

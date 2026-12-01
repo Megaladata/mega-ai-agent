@@ -33,7 +33,7 @@ ClassSignificant here is the class contribution to IV. EventRate/NonEventRate sh
 are computed inside the class; WoE uses shares relative to the total events
 and non-events. Do not compute WoE from rounded UI values.
 
-Save the package separately after checking every output. When exporting all three
+Use `sample_rows:100` for full reads of reports 1 and 2. When the user requests all three exports,
 outputs, keep the order: rows, classes, significance. When reading, check every value, type, NULL, and field order.
 For a continuous integer input and two manual classes, use the same node
 with mode:"internal", partition:"manual", max_classes:2, and an integer cut.

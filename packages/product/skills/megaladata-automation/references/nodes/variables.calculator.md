@@ -39,5 +39,5 @@ Pass `read:{ports:[],variable_ports:[0]}`; a repeated read is
 0 exactly: the name, caption, type, and value of each item in order. Distinguish NULL,
 an empty string, false, and zero. The formatted text 0.13 may mean 0.125;
 use the typed reader, and if an exact read is impossible, report the refusal.
-After a change, execute the node again, check the result, and save the package.
+After a change, execute the node again and check the result.
 <!-- /mode -->

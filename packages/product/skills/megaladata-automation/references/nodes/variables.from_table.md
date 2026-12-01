@@ -54,8 +54,7 @@ zone. For a new read of a successful operation, use `dock_node_read` with its
 `source_operation_id`: this path executes the source node again. After the
 CSV changes, keep the previous node and the set of aggregates: the existing `target`,
 `parameters:{}`, `inputs:[]`, `mappings:[]`, `finish:"execute"`, then read
-the variables. Save the package with the standard action `package.save_as` or
-`package.save_checkpoint`.
+the variables.
 
 A table Calculator computes row fields, and JavaScript sets code; a request
 for aggregated variables, including over rows, dates, and logical

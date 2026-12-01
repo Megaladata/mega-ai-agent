@@ -39,7 +39,7 @@ Normalization uses the same values as k_means.
 When parameters are omitted, existing keeps the current min/max/threshold/seed.
 When changing the mode, an existing node must set clusters explicitly for k_means, or
 min_clusters/max_clusters/threshold for g_means.
-Save the package after execution. Manual ranges and
+Manual ranges and
 applying a saved model to a holdout belong to separate modes.
 <!-- /mode -->
 
@@ -58,13 +58,12 @@ Apply reads the saved roles, none, the fixed k, and the seed, closes the wizard
 through Cancel, and executes only Activate. Teach and Done are not called;
 `configuration.readback.training.status:"not_requested"`. Port 0 contains the
 holdout with assignments and distances; port 1 contains the previous centers.
-Create the final CSVs AFTER apply with two `exports.text` nodes:
+If both CSVs were requested, create them after apply with two `exports.text` nodes:
 the first target CSV is `inputs:[{source:node_ref,output:0,input:0}]` (holdout,
 Cluster/Distance, and the source fields); the second is `inputs:[{source:node_ref,output:1,input:0}]`
 (Cluster and the center coordinates). In both, source is the ref of the same Clustering node;
 `finish:"execute"` exports and downloads each CSV. The two target files belong
-to outputs 0/1 of the final apply. Save the package after
-both exports. Do not call k_means on the holdout: that
+to outputs 0/1 of the final apply. Do not call k_means on the holdout: that
 retrains. Calculator and JavaScript are not needed to apply the model.
 Apply accepts only an existing trained fixed-k/none node; it does not change parameters,
 links, or mappings. g_means and a normalized model in apply are deferred.

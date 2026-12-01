@@ -36,7 +36,7 @@ export const actionDescribeTool = {
 
 export const actionRunTool = {
   name: 'dock_action_run',
-  description: 'Run a pinned action (node.add, link.create, package.save_as, package.save_checkpoint or node.configure_text_import); call dock_action_describe first for its exact parameters. node.configure_text_import configures one already-open text-import wizard from a verified session upload, saves with Done and checks settings after reopening; it does not execute the node or save the package. package.save_checkpoint uses the awaited Save As flow with explicit conflict policy and preserves the open workflow; persisted content is checked separately during final reopen acceptance. Other UI tasks use dock_ui_action after observation. Invalid arguments are task feedback, not a connection failure.',
+  description: 'Run a pinned action (node.add, link.create, package.save_as, package.save_checkpoint or node.configure_text_import); call dock_action_describe first for its exact parameters. Save the final package only on explicit request. A requested full-file calculation uses an intermediate checkpoint when switching from the sample. node.configure_text_import configures one already-open text-import wizard from a verified session upload, saves with Done and checks settings after reopening; it does not execute the node or save the package. package.save_checkpoint uses the awaited Save As flow with explicit conflict policy and preserves the open workflow; persisted content is checked separately during final reopen acceptance. Other UI tasks use dock_ui_action after observation. Invalid arguments are task feedback, not a connection failure.',
   inputSchema: {
     type: 'object',
     properties: {

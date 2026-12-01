@@ -381,7 +381,7 @@
       }
     },
     {
-      "id": "component.imports.Lgd",
+      "id": "component.imports.Mgd",
       "family": "imports",
       "component_label": "Megaladata Data File",
       "goal": "Configure \"Megaladata Data File\", execute, verify the data, and reproduce after reopening the package",
@@ -4056,7 +4056,7 @@
       }
     },
     {
-      "id": "component.exports.Lgd",
+      "id": "component.exports.Mgd",
       "family": "exports",
       "component_label": "Megaladata Data File",
       "goal": "Configure \"Megaladata Data File\", execute, verify the data, and reproduce after reopening the package",

@@ -1,14 +1,14 @@
-# Excel file (`imports.excel`)
+# Excel file
 
 <!-- mode: xlsx -->
-## XLSX mode: import from Excel
+## XLSX import
 
 A source XLSX: `imports.excel`, `mode:"xlsx"`, verified `parameters.source` and
 `excel.source_path`. `sheet_name` is the exact sheet name, including spaces and case;
 without it, the first sheet is used, and with `source_switch` the previous one. `header_rows`: 1–1000;
 `columns`: all 1–64 fields in the original order with `name`, `label`, `type`.
 The name is an ASCII identifier; a different source header is `source_name`.
-Fields to the right are reached by scrolling. Keep NULL.
+Scroll to reach the fields on the right. Preserve NULL.
 Do not add Calculator or JavaScript for a range, Boolean, width, or a list.
 
 Range: `excel.named_range:"SalesRange"` (the exact name, without `sheet_name`).

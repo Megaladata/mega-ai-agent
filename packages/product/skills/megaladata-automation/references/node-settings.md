@@ -173,8 +173,8 @@ Each `fields` item replaces the complete transformation set of that field.
 To remove one feature, list every transformation of that field that should remain.
 An unspecified second field is kept.
 On an existing node, `parameters:{}` keeps the settings, and `transformations:[]` clears only the named field.
-Set output order through output 0 `mappings` with `autosync:false` and a complete `fields` list, addressing final names as `source:{kind:"configured_field",name:"ISOYear"}`.
-Use `finish:"execute"` and `read.ports:[0]`. Save separately.
+If an output order was requested, list all retained fields in output 0 `mappings[].fields` using their configured names. Preserve native autosync unless the user supplies an `autosync` value.
+Use `finish:"execute"` and `read.ports:[0]`.
 ISO week end (`iso_week_end`) is unavailable because of a Megaladata platform error. Report the limitation and do not substitute a calculated value.
 For CSV dates, use the format and separators from the Export section.
 
@@ -238,7 +238,7 @@ A new node needs the complete rule list. On an existing node, omitting `smoothin
 Use `finish:"execute"` and `read.ports:[0]`, without training.
 After a file replacement, execute the previous node. Do not recreate it.
 An all-null field may produce a native algorithm error; report it to the user.
-For an exact field order, use `mappings:[{direction:"output",port:0,autosync:false,fields:[...]}]`, listing every original and smoothed field through `source:{kind:"configured_field",name:...}` in the requested order.
+Set the output order only when requested. List every original and smoothed field by its configured name and preserve native autosync unless the user supplies an `autosync` value.
 The natural autosync order can change when the node is opened again.
 Wavelets are not supported in this mode.
 
@@ -282,4 +282,6 @@ This mode does not train and closes an inspected draft without committing it.
 If no intervals are saved, an explicit `internal` is required. Retraining also uses `internal`.
 DateTime, automatic limits, SD, other tie rules, sums, and manual interval edits are not supported.
 Do not compute this binning with Calculator formulas or JavaScript.
-Saving the node does not save the package. Use `package.save_checkpoint` at the end.
+Use `package.save_checkpoint` if the user requests a package save.
+
+For nested object arrays, use a native tree connection and `repeat_parents:true` when parent values must repeat. The tree preview shows up to 256 instances. To pass the full tree, execute its source with `read.ports:[]` and connect the native output.

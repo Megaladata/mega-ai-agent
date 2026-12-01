@@ -4,7 +4,7 @@
 Keep types and values: integer X/ID is `type:"integer", data_kind:"Continuous"`; Real is a fractional field or an explicitly requested Y. After import, read every field completely.
 All rows, a constant, no normalization or validation; `finish:"execute"` is Teach and Execute. Changes retrain the same node.
 Outputs: **0 is the forecast `<target>_rergession` and the source fields; 1 is the coefficients `Name`/`<target>_coefficients` with the constant; 2 is the summary**. Tables: `read.ports:[0,1]`, `sample_rows:100`, `require_exact_numbers:true`.
-The forecast CSV is `exports.text` from port 0, `inputs:[{source:regression.node,output:0,input:0}]`, including when `statistics:"full"`. Coefficients are port 1; their CSV is only on request, separately. Save the package; a cold open has no configuration.
+The forecast CSV is `exports.text` from port 0, `inputs:[{source:regression.node,output:0,input:0}]`, including when `statistics:"full"`. Coefficients are port 1; their CSV is only on request, separately. A cold open uses the saved configuration.
 After Execute, read the summary through `read.variable_ports:[0]` (physical port 2). Check 15 fresh variables in `VariablesForm`. Put tabular ports in `read.ports`. Pass native values.
 
 <!-- mode: enter apply -->

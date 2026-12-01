@@ -17,7 +17,7 @@
             "enum": [
               "preprocessing.data_recovery",
               "imports.text",
-              "imports.lgd",
+              "imports.mgd",
               "transform.group_data",
               "transform.calculator",
               "transform.union_data",
@@ -134,7 +134,7 @@
         "workflow.node_label",
         "component.preprocessing.data_recovery",
         "component.imports.text",
-        "component.imports.lgd",
+        "component.imports.mgd",
         "component.transform.group_data",
         "component.transform.calculator",
         "component.transform.union_data",

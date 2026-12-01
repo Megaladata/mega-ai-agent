@@ -32,7 +32,7 @@ To cancel, call `megaladata_dock_artifact_delivery_cancel`, then status until `c
 or `uncertain`. On `uncertain`, do not start a new upload and do not change the scenario.
 After ready, switch the existing source to the confirmed destination
 ([switch](#switch-to-the-full-file)), run one calculation, and check
-the full N and the business result. Then Save. Keep the sample check and
+the full row count and business result. Save the final package only on request. Keep the sample check and
 the full-file check separate.
 
 ## Server source
@@ -64,7 +64,7 @@ preview (`columns_omitted>0`) does not require names from the user: import with
 For the sample-to-full-file cycle, first have the full local
 source (or a checked server copy in the cache) and a successful `megaladata_file_scan` with no type errors.
 Build and check the scenario on the
-delivered sample, then save the package through `package.save_checkpoint` and remember its operation_id.
+delivered sample. For a requested full-file calculation, save an intermediate checkpoint through `package.save_checkpoint` and retain its operation ID.
 For a local source, then register the original full file through `megaladata_file_admit`, deliver
 it by reference, and wait for `ready`. Before switching, find the delivered server path
 through `megaladata_dock_storage_source`, so the native file identity is kept. Do not upload the full file again.
@@ -84,6 +84,6 @@ Keep the cache until the calculation finishes. Confirm the full N by the count o
 computed in the chain, not by the number of aggregated groups. The full N comes
 from the completed import output port: sample_rows, visible rows, a capped
 BufferedStore, and the group count do not replace it. Then check the business result of the full
-scenario, the CSV, Save, and a cold open. A mismatched N, a conversion error, or an unfinished
+scenario, any requested export, and any requested final Save. A mismatched N, a conversion error, or an unfinished
 calculation is FAIL. On timeout, inspect that same operation first; a repeated Execute
 is forbidden.

@@ -17,7 +17,7 @@ The complete pair table of each listed variable is replaced. The other rules,
 names, captions, types, and order are kept. Native adds the suffix Replacement to
 captions: the handler restores the original captions. Do not change links for the result.
 Done saves the settings, and Execute calculates without training. Read the complete typed output 0;
-a preview does not prove real precision or the difference between NULL and an empty string. Then Save.
+a preview does not prove real precision or the difference between NULL and an empty string.
 For Execute after the source changes: the same ref, parameters={}, inputs=[],
 mappings=[], without a new variable_inputs. For a change, pass only the needed rules.
 
@@ -53,9 +53,9 @@ A type change, Variant replacement, datetime pairs, rule files, and other=value/
 are not supported.
 
 Sources are existing paths. variables.user/values supports a date of a whole second; new captions equal the names.
-After values, Save and dock_node_read with a new operation_id and variable_ports:[4].
+After values, verify `configuration.readback`. Follow the [Variables card](variables.user.md) to read saved values.
 Before connecting, check the whole source and its metadata. Done saves the settings,
-and Execute calculates; after reading the complete typed output 0, save the package separately.
+and Execute calculates typed output 0.
 For a repeated Execute of a saved node: the same ref, mode rules, parameters={},
 inputs=[], mappings=[], without a new variable_inputs. On a patch, pass only
 the rules that change, completely; the rest are kept.

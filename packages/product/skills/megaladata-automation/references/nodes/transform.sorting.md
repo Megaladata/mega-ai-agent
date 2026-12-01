@@ -36,7 +36,7 @@ On the same node, pass the complete previous `keys` list with the changed flag, 
 Change the maximum on the same node through an existing apply with `max_threads`; "autodetect" → `max_threads:0`.
 Values: 0, 1, 2, 4, 8, 16, 32 are the maximum, not the number of running threads.
 Without `max_threads`, the maximum is kept; an existing `parameters:{}` keeps the keys and parameters.
-After each change, execute `finish:"execute"`, read the whole result, and export a separate CSV; then save the package.
+After each change, use `finish:"execute"` and verify the port summary. Export CSV only when requested.
 The receipt `configuration.readback.options.cbxMaxThreadCount` confirms the literal `value` and `switch_pressed:false`.
 Variables for the maximum are not supported. Threads and auto keep the order, values, and row multiplicity.
 <!-- /mode -->

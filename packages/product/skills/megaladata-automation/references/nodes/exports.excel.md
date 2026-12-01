@@ -27,7 +27,7 @@ the `destination` in Megaladata storage; the local runtime cache is not a
 Download link. Keep the types and order
 of the source rows and fields. Omitted settings of an existing node are kept;
 an omitted overwrite means reject. `done` saves the settings without exporting,
-`close` cancels the draft. Save the package separately.
+`close` cancels the draft. If the exact destination exists, ask whether to replace the workbook or use another path.
 
 <!-- /mode -->
 

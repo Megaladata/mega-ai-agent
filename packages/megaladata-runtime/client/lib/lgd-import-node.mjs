@@ -34,7 +34,7 @@ export function lgdImportReadback({node,phases,operation_id}){
   receipt_ids:[configured,saved,mapped,finished].map(p=>p.receipt_id),package_persistence_verified:false};
 }
 export function createLgdImportNodeSupport(config){
- const definition={type:'imports.lgd',mode:'native',revision:'lgd-import-v1',parameterSchema:lgdImportParametersSchema,validate:validateLgdImportParameters,
+ const definition={type:'imports.mgd',mode:'native',revision:'lgd-import-v1',parameterSchema:lgdImportParametersSchema,validate:validateLgdImportParameters,
   readback:lgdImportReadback,configurationObservation:{condition:'owned LGD source',ready:s=>s.wizard?.stage==='lgd_import'},
   configureInputs:async()=>verified({not_applicable:true})};
  return {nodeApplyHandlers:createTabularTransformNodeSupport(config,definition).nodeApplyHandlers,nodeApplyDriverFactory:options=>{

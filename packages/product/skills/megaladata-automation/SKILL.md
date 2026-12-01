@@ -2,10 +2,11 @@
 name: megaladata-automation
 description: >-
   Creates, changes, and runs Megaladata scenarios in the browser: builds the
-  graph, configures nodes, processes data, checks results, and saves the .mgp
+  graph, configures nodes, processes data, checks results, and saves the .mgp on request
   package. Use for requests to build a scenario, change a package, or run an
   analysis in Megaladata. package-docs writes documentation for a local .mgp;
-  ordinary Help questions use Help without this skill.
+  ordinary Help questions use Help without this skill. Activate it on the first
+  scenario or package message. That activation carries forward in the same chat.
 compatibility: Mega AI Agent Linux Desktop and standalone CLI; Megaladata 7.4.2, managed runtime user-v1, and Megaladata Dock Help.
 ---
 
@@ -45,6 +46,28 @@ package that is already on the server, pass `package_path`. Do not register
 `.mgp` packages with `megaladata_file_admit`. If the upload is confirmed but
 open fails, follow the returned `next_step` with the server path and the
 original `operation_id`. A new local-path call uploads another copy.
+
+## Step-by-step work
+
+In a prepared runtime, start each user turn by calling `megaladata_dock_workspace_observe` with
+graph scope. Treat manual edits between turns as the current graph. Confirm
+ownership before acting, ask a short question if a reference is ambiguous,
+change only the requested nodes and links, and rename a
+node only when requested. Compute and verify user data in Megaladata. If the
+platform cannot open a file, report why and ask the user to resave it.
+
+For a single runnable configuration step, use `finish:"execute"`. Follow the
+node card's read settings first. Otherwise use `read.sample_rows:0` for the
+port schema and row count, or read up to 10 rows to verify the result. Read the
+actual values when the user asks for them. Report the change, connections,
+execution outcome, and row count. If an input is missing or Execute is
+unavailable, report the blocker. Export only on request.
+
+To add an unconnected node, use `dock_node_apply` with `mode:"add_only"`,
+`target.kind:"new"`, `finish:"done"`, and empty parameters, inputs, mappings,
+and read options. Configure it later as `target.kind:"existing"` with the
+returned reference and explicit settings. Reuse active outputs. If the source
+file, database, or REST data has changed, request `execution:"execute"`.
 
 ## Clustering
 
@@ -105,6 +128,8 @@ Join (`transform.join_data`), Union (`transform.union_data`), and JavaScript
 
 ## One calculation of a chain
 
+For `variables.user/values`, verify Done through `configuration.readback`. Follow the [Variables card](references/nodes/variables.user.md) for reading saved values.
+
 Before creating a node that reads an output of any node X, confirm that output is active: execute X with `megaladata_dock_node_apply` and `finish:"execute"`, or create X with a finish that activates the output, and wait for success. `finish:"done"` only saves settings. An empty table after Execute is still an active output. Do not execute an output that is already active, and do not wait for a `requires an active source output` refusal.
 
 If the user names a field or column (`RequestId`, `Key`, `EchoPath`), the output technical name must be exactly that name: no prefixes (`Returned`), translations, or suffixes. Keep this when creating fields and mappings, including REST response parsing and export.
@@ -113,9 +138,9 @@ If the user asks to configure a chain and calculate it once, first configure the
 
 If configuring a node such as Row Filter, Sort, or Join fails with `requires an active source output`, `NOT_APPLIED`, `effect_possible:false`, and `cleanup_complete:true`, execute the nearest previous source once with an existing apply, `finish:"execute"`, `inputs:[]`, and an empty patch for that type. After the confirmed execution, repeat the configuration with a new operation_id. That activation does not break the single-calculation rule. Do not recreate the source or a target node that does not exist yet. On an unknown effect, follow recovery and do not repeat the launch.
 
-Execute the last calculating node once with `finish:"execute"` and read its result. For one output use `read:{ports:[0],sample_rows:100,require_exact_numbers:true}`. A GET with a full URL and no query parameters may use `query_parameters:[]`, `inputs:[]`, and `finish:"execute"`. For several outputs, use the ports from the node contract. For a small final table, request at least its row count and check `sample_complete:true`. Take sums and source-record counts from that read. Do not add a Calculator only to answer from totals that were already read, and do not report the number of groups as the number of source records.
+Execute the last calculating node once with `finish:"execute"`. Select the ports and up to 100 rows for any values the user requested. For a port summary, use `read.sample_rows:0` unless the node card specifies another read. A GET with a full URL and no query parameters may use `query_parameters:[]`, `inputs:[]`, and `finish:"execute"`. For several outputs, use the ports from the node contract. If the user needs the complete final table, verify `sample_complete:true`. Take sums and source-record counts from that read. Do not add a Calculator only to answer from totals that were already read, and do not report the number of groups as the number of source records.
 
-Then configure and execute `exports.text` from that same active result without changing the calculating chain. Pass `read:{ports:[]}`: export returns `file_artifacts`, not a table port. After the calculation, do not call `megaladata_dock_node_read`: that tool executes the node again. Do not repeat Execute of calculating nodes for a read, an answer, or an export. Add rounding only when the user asks for it.
+For a requested CSV, configure and execute `exports.text` from that same active result without changing the calculating chain. Pass `read:{ports:[]}`: export returns `file_artifacts`, not a table port. After the calculation, do not call `megaladata_dock_node_read`: that tool executes the node again. Do not repeat Execute of calculating nodes for a read, an answer, or an export. Add rounding only when the user asks for it.
 
 ## Export
 
@@ -243,11 +268,11 @@ If the source file is already in the allowed Megaladata storage, do not upload i
 
 For server text, first call `dock_node_apply` for `imports.text` with `parameters:{source:{kind:"storage",server_source_ref:"…"},preview_only:true,settings:{source:{source_path:"…"}}}`, `finish:"close"`, `inputs:[]`, `mappings:[]`, and `read:{ports:[]}`. This opens the wizard, returns `output.server_profile`, and then closes the draft without Execute. If the encoding is known, set it in `settings.source.encoding`, for example `CP1251`. If Cyrillic in the preview is garbled under UTF-8, find the original path again through `dock_storage_source` and repeat the preview with `CP1251`. Do not treat the garbled text as the file data. A preview is at most 25 displayed rows, with an explicit incompleteness and a response limit. The full row count and rare types are not proven. After the download and the sample are created, reuse this node by the returned ref: an empty configuration after Close requires the full sample-import settings from the local profile.
 
-For the server cycle of download to cache, then sample, then the full file, find the original path again through `megaladata_dock_storage_source`, then call `megaladata_dock_storage_download_start` with the returned `server_source_ref` and a new `operation_id`. Wait for completion through status or wait with the same `operation_id`. Only a successful download allows the profile, the exact `megaladata_file_scan`, and `megaladata_file_sample` of the returned local `output.path`. Register and deliver only the sample. The full file is already on the server. Build the scenario on the sample and save a checkpoint. For `source_switch`, pass the `profile_id` of the downloaded copy and the original server source `kind:"storage"`. Before switching, open its directory again through `megaladata_dock_storage_source`. The runtime rechecks the native size and mtime and the link from the exact scan to the cache copy. On `MEGALADATA_FILE_CHANGED`, stop the full calculation: find the source again and repeat the download and the exact check in a new operation. An old cache does not confirm a replaced file. A source check can leave navigation in Files. Before Save, return through `megaladata_dock_prepare` with `intent:"existing_workflow"` and the latest `workflow_ref` of this runtime, including `document_id`. After Save, take the reference from `workflow_continuations`. Then Save with a new `operation_id`. That return restores navigation. It does not allow a full calculation from the old cache. Do not replace the exact check with the visible row count or a preview, and do not export or upload the full server source again. When finished, call `megaladata_dock_storage_download_cleanup` with the download operation id.
+For the server cycle of download to cache, then sample, then the full file, find the original path again through `megaladata_dock_storage_source`, then call `megaladata_dock_storage_download_start` with the returned `server_source_ref` and a new `operation_id`. Wait for completion through status or wait with the same `operation_id`. Only a successful download allows the profile, the exact `megaladata_file_scan`, and `megaladata_file_sample` of the returned local `output.path`. Register and deliver only the sample. The full file is already on the server. Build the scenario on the sample. Save an intermediate checkpoint if the user requested a calculation on the full file. For `source_switch`, pass the `profile_id` of the downloaded copy and the original server source `kind:"storage"`. Before switching, open its directory again through `megaladata_dock_storage_source`. The runtime rechecks the native size and mtime and the link from the exact scan to the cache copy. On `MEGALADATA_FILE_CHANGED`, stop the full calculation: find the source again and repeat the download and the exact check in a new operation. An old cache does not confirm a replaced file. A source check can leave navigation in Files. Before Save, return through `megaladata_dock_prepare` with `intent:"existing_workflow"` and the latest `workflow_ref` of this runtime, including `document_id`. After Save, take the reference from `workflow_continuations`. Then Save with a new `operation_id`. That return restores navigation. It does not allow a full calculation from the old cache. Do not replace the exact check with the visible row count or a preview, and do not export or upload the full server source again. When finished, call `megaladata_dock_storage_download_cleanup` with the download operation id.
 
-For the sample-then-full-file cycle, first have the full local source, or a checked server copy in the cache, and a successful `megaladata_file_scan` with no type errors. Build and check the scenario on the delivered sample, then save the package through `package.save_checkpoint` and remember that operation id. For a local source, then register the original full file through `megaladata_file_admit`, deliver it by reference, and wait for `ready`. Before switching, find the delivered server path through `megaladata_dock_storage_source` so the native file identity is kept. Do not upload the full file again. On an existing text or Excel import, use `source_switch` with `profile_id` and `save_operation_id`. Do not pass `expected_records`. The backend loads the exact-pass receipt of the current session and binds its SHA and bytes to the checked delivery. Without a receipt or a digest link, including a storage preview, the result is that the row count was not checked, with a reason. Do not call that a successful check. For text, pass only `source:{source_path:"<the full file>"}` in `settings`, without columns, format, or mappings. For Excel, pass only `excel:{source_path:"<the full workbook>",sheet_name:"<the selected sheet>"}`, without columns, header rows, or mappings. The sheet, headers, and empty-row policy must match the exact XLSX pass. Auto-detect must be `No`. Do not recreate definitions and do not detect types again. In a local sample-to-full switch, the source is the checked delivery of the full file. In a server switch, it is the original storage reference linked to the exact scan and the checked cache copy. This mode compares columns and mapping before and after the wizard is opened again, and it does not press Detect types. For text, switch with `finish:"done"` and `read.ports:[]`, without a separate import Execute. Immediately before the single Execute of the final node, call `megaladata_dock_storage_source` for the full source again. The runtime rechecks identity, size, and SHA against the exact scan before the data is used. If the check is missing or the file was replaced, it refuses, and the old result is not accepted. Keep the cache until the calculation finishes. Confirm the full row count by the source-record count computed in the chain, not by the number of aggregated groups. Excel still needs a separate import Execute. Check `full_import_verification` for the expected and actual row count and `execution_id`. The full row count comes from the completed import output port. `sample_rows`, visible rows, a capped BufferedStore, and a group count do not replace it. Then check the business result of the full scenario, the CSV, Save, and a cold run. A mismatched row count, a conversion error, or an unfinished calculation is a failure. On timeout, inspect the same operation first. A second Execute is forbidden.
+For the sample-then-full-file cycle, first have the full local source, or a checked server copy in the cache, and a successful `megaladata_file_scan` with no type errors. When a full-file calculation was requested, build and check the scenario on the delivered sample, then save an intermediate checkpoint through `package.save_checkpoint` and remember that operation id. For a local source, then register the original full file through `megaladata_file_admit`, deliver it by reference, and wait for `ready`. Before switching, find the delivered server path through `megaladata_dock_storage_source` so the native file identity is kept. Do not upload the full file again. On an existing text or Excel import, use `source_switch` with `profile_id` and `save_operation_id`. Do not pass `expected_records`. The backend loads the exact-pass receipt of the current session and binds its SHA and bytes to the checked delivery. Without a receipt or a digest link, including a storage preview, the result is that the row count was not checked, with a reason. Do not call that a successful check. For text, pass only `source:{source_path:"<the full file>"}` in `settings`, without columns, format, or mappings. For Excel, pass only `excel:{source_path:"<the full workbook>",sheet_name:"<the selected sheet>"}`, without columns, header rows, or mappings. The sheet, headers, and empty-row policy must match the exact XLSX pass. Auto-detect must be `No`. Do not recreate definitions and do not detect types again. In a local sample-to-full switch, the source is the checked delivery of the full file. In a server switch, it is the original storage reference linked to the exact scan and the checked cache copy. This mode compares columns and mapping before and after the wizard is opened again, and it does not press Detect types. For text, switch with `finish:"done"` and `read.ports:[]`, without a separate import Execute. Immediately before the single Execute of the final node, call `megaladata_dock_storage_source` for the full source again. The runtime rechecks identity, size, and SHA against the exact scan before the data is used. If the check is missing or the file was replaced, it refuses, and the old result is not accepted. Keep the cache until the calculation finishes. Confirm the full row count by the source-record count computed in the chain, not by the number of aggregated groups. Excel still needs a separate import Execute. Check `full_import_verification` for the expected and actual row count and `execution_id`. The full row count comes from the completed import output port. `sample_rows`, visible rows, a capped BufferedStore, and a group count do not replace it. Then check the business result of the full scenario, the requested CSV and any requested final Save. A mismatched row count, a conversion error, or an unfinished calculation is a failure. On timeout, inspect the same operation first. A second Execute is forbidden.
 
-A successful `exports.text` already returns downloaded, checked `file_artifacts`. Do not download that result again through the server source cache. Save the package and report the result.
+A successful `exports.text` already returns downloaded, checked `file_artifacts`. Do not download that result again through the server source cache. Report the delivered artifact.
 
 For XLSX, the profile shows sheets and visibility, the declared and observed dimensions, the date system, formulas, and cached values. Choose the required `sheet_name`. A declared dimension does not prove the record count. `megaladata_file_sample` creates an XLSX with the same types and formats. Deliver it as XLSX and configure the Excel import from the profile `settings.excel`. Fill `source` and `excel.source_path` from the delivery. Do not convert the workbook to CSV. Formulas in the sample are cached values, without recalculation. A missing cache requires asking about the source. `settings_complete=false` forbids declaring the settings ready. The Excel node supports 1–12 columns, 1–10 header rows, and import of empty rows. A wider workbook can still be profiled. Pass a user-selected sheet as the exact name in `excel.sheet_name`. Without a sheet choice, the first sheet of the workbook is used.
 
@@ -294,7 +319,7 @@ values for the report before Save: Save can reset active outputs. After Save,
 use verified receipts and exports; re-execute nodes only for new calculations
 or when the user asks for a fresh result. Compute
 every new metric in the scenario; when the sample is incomplete, do not fill
-it with unseen rows. Save the package through `package.save_checkpoint` and
+it with unseen rows. On explicit request, save the final package through `package.save_checkpoint` and
 wait for the receipt. If the user did not give a path for the changed local
 package, save into the agent's own uploaded copy that was opened: the exact
 full `workspace.package_ref.path` from preparation. For a new draft, save
@@ -306,8 +331,7 @@ files. Use `package.save_as` with reopen when the request asks for it. A saved
 package does not prove that the calculations are correct or that the analysis
 is complete.
 
-Report the full confirmed server path of the `.mgp`, the results, and the
-limitations. After working with a local package, say that the local file was
+Report the results and limitations. After a confirmed Save, report the full server path of the `.mgp`. After working with a local package, say that the local file was
 not changed. Documentation requested afterwards is `package-docs` after the
 current operation; it needs a local `.mgp`, and this workflow does not download
 a saved server package automatically.

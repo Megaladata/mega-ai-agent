@@ -28,8 +28,7 @@ class. For a field that is newly turned on, set both policies, the method, and b
 Before Execute the node trains on the current input. With SD and factors 1/2, mean is computed from
 the normal values; median is the upper mean observation of the whole non-NULL
 sample, and most_probable is the center of the first most frequent Sturges interval of the whole
-sample. After execution, read the full results of all three ports,
-export each to CSV, and save the package. Reading a saved node again
+sample. Read full port results and export CSVs only when requested. Reading a saved node again
 runs without reconfiguration. `delete` removes the whole record only from port 0;
 the side ports keep the original anomalous rows. `constant` requires a finite
 number `outlier_constant` for outliers and a separate `extreme_constant` for extremes;

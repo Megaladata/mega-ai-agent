@@ -1,11 +1,11 @@
-# REST request (`integration.rest_request`)
+# REST request
 
 <!-- mode: request -->
 ## Error-code descriptions
 
 `produce_error_descriptions:false` removes ErrorDesc from port 1;
 RequestID, ErrorCode, and HttpStatusCode (integer) remain. true brings it back;
-omitting it keeps the current value. Readback is the observed flag. Export port 1 itself.
+omitting it keeps the current value. Readback is the observed flag. Export port 1 itself when requested.
 
 ## Simulation
 
@@ -27,7 +27,7 @@ DELETE forbids body_field/request_content_type. inputs: the source, including wh
 query_parameters:[]; one request per row. Query and Body are compatible; only query is encoded.
 Raw responses: import → REST → export 0 (RequestID, Response), without JSON parsing
 or adding the method. Port 1 is statuses; RequestID on both is the zero-based row index.
-Read, export, and save the package.
+Read and export only when requested.
 parameters:{} on an existing node keeps the settings.
 
 ## Headers
@@ -44,7 +44,7 @@ The binding reads Cycle without editing the request; do not substitute a literal
 A literal: the same REST, the previous connection/query_parameters/body_field/inputs,
 the new headers, finish execute. httpbin: Response.headers["X-Lab-Cycle"], body Response.data.
 Join the response, the original RequestId, and port1.HttpStatusCode by the rule below;
-export the second result and save the package.
+export the second result only when requested.
 
 ## GET and responses
 
@@ -60,8 +60,21 @@ Status and errors: read.ports:[1] is HttpStatusCode/ErrorCode/ErrorDesc; port 0 
 An empty Response: port 1; ErrorCode ≠ 0 → REST_RESPONSE_BODY_MISSING:
 "response body was not received: repeat the request or reduce the response (select, limit/skip)".
 An empty result is not success; repeat only when asked.
-A table: Calculator → Collapse → Cross-table.
-A tree: only when asked, or for flat records without nested containers.
+For one Response containing record arrays, including nested objects, use
+[JSON to tree](trees.from_json.md) → [Tree to table](trees.to_table.md). For an
+object without an array, use Calculator → Collapse → Cross-table. To parse
+multiple documents in separate REST rows, use one programming.javascript node.
+Parse the Response and append each record with its own RequestID. Keep each
+document separate and preserve a tree when the user requests one.
+
+JSON.parse rounds integers outside the safe integer range even with a
+reviver. If exact digits are needed, quote integer tokens with 16 or more
+digits before parsing and keep them as strings:
+
+```js
+text.replace(/("(?:\\.|[^"\\])*")|([:,[]\s*)(-?\d{16,})(?=\s*[,}\]])/g, (match, quoted, prefix, integer) =>
+  quoted || prefix + '"' + integer + '"')
+```
 
 ## Joining and finishing
 

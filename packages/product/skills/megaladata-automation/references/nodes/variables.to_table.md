@@ -30,7 +30,7 @@ Do not claim precision if the read did not confirm it.
 `finish:"done"` applies the settings without proving a computed result;
 `finish:"close"` cancels the draft. To read a finished node again,
 use `dock_node_read` with its successful `source_operation_id`, not a new node.
-Save the package with a separate `package.save_checkpoint` and check the save receipt.
+On request, use `package.save_checkpoint` and verify the save receipt.
 
 For the list "name, caption, value", choose the same `dock_node_apply`,
 `target.type:"variables.to_table"`, `mode:"rows"`, `parameters:{}`, `inputs:[]`,

@@ -15,11 +15,7 @@ list of rules; on an existing node, omitting `smoothing` keeps the settings,
 and `smoothing:[]` turns processing off for every field. Execute with `finish:"execute"`,
 `read.ports:[0]`, without training. After replacing the file, execute the previous node;
 do not recreate it. All-null may produce a native algorithm error, which must be
-reported to the user. For an exact field order use an existing
-`mappings:[{direction:"output",port:0,autosync:false,fields:[...]}]`, listing
-every source and smoothed field through `source:{kind:"configured_field",name:...}`
-in the requested order. The natural autosync order may change when the package is
-opened again. Wavelets are not supported in this mode.
+reported to the user. Change output mappings only when requested. For an explicit order, list every original and smoothed field in `mappings[].fields` as a `configured_field`. Preserve native autosync unless the user supplies an `autosync` value. Wavelets are unsupported in this mode.
 
 For a Hodrick–Prescott trend, choose `preprocessing.smoothing` / `hodrick_prescott`; before configuration read [parameter, NULL, and output details](preprocessing.smoothing.md). Do not replace the node with Calculator or JavaScript.
 After replacing the file, execute the previous node; do not recreate it.
@@ -43,9 +39,5 @@ Use an input without NULL; missing-value interpolation is not confirmed.
 A new node requires rules; on an existing node, omitting `smoothing` keeps
 the settings, and `smoothing:[]` turns processing off. Change the depth on the same node;
 do not recreate it. `finish:"execute"`, `read.ports:[0]`, and no training.
-For an explicit field order you must set
-`mappings:[{direction:"output",port:0,autosync:false,fields:[...]}]`:
-each field with `source:{kind:"configured_field",name:"RowID"}` (likewise
-X, Tag, and X_S) in the required order. Autosync may change the order after reopen.
-Read the full output, export the CSV with the original types, and save the package.
+When an explicit order is requested, list all retained fields (such as RowID, X, Tag, and X_S) as `configured_field` entries in `mappings[].fields`. Preserve native autosync unless the user supplies an `autosync` value. Check the port summary and export a requested CSV with the original types.
 <!-- /mode -->

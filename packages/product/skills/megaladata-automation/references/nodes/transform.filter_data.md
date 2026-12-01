@@ -32,7 +32,7 @@ in `parameters.groups:[[...]]`, without `value`, and top-level
 In the binding slot, do not set a literal or `{kind:"variable"}`.
 Connect W1 `variable_inputs`, kind `control`, input 0. The builtin source
 `variables.user` uses output 4; configure it with mode `values`, finish `done`,
-save the package, and read the variables with a separate `dock_node_read`. Builtin is not Execute.
+check `configuration.readback`. Follow the [Variables card](variables.user.md) for Save and read. The builtin has no Execute.
 Scalar integer/real/datetime/string, without conversions; string uses `case_sensitive`.
 A real NULL threshold gives 0 matches and every row in output 1. Datetime is local ISO.
 After Save/cold, check the MinScore/Since references, the types, and both outputs. Check `configuration.bindings` after Done.

@@ -57,4 +57,4 @@ is `false`, the existing link is kept and a conflict is refused; `inputs:[]`
 keeps the links. The `replaced_links` receipt contains the removed and created
 link with source, output, target, and input; check both and the other links.
 On `AMBIGUOUS`, do not repeat the removal or the connection: follow inspect or
-recovery of the original operation. Save the package after the chain is checked.
+recovery of the original operation.

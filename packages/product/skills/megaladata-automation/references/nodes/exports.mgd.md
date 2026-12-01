@@ -1,7 +1,7 @@
 # MGD export
 
 <!-- mode: native -->
-Get parameter_schema through dock_action_describe(node_types:["exports.lgd"]).
+Get parameter_schema through dock_action_describe(node_types:["exports.mgd"]).
 One table input 0, mode native. lgd_export: destination is an absolute .mgd
 in its own directory; compression="none"/"lzo"/"lz4", overwrite="reject".
 checksum="none"/"compressed"/"all" for LZ4; for none/lzo only "none".
@@ -12,7 +12,6 @@ destination OR bindings:{destination:{variable:"MgdPath"}}. {} keeps the setting
 The export has no table output: read.ports=[], and the result is output.file_artifacts.
 Execute writes the file; Done saves the settings; Close cancels the draft.
 Keep names, captions, kinds, types, field and row order, and NULL versus empty strings.
-
 
 Overwrite requires an EXPLICIT overwrite="replace" and an explicit destination or bindings
 in EVERY request. {} uses reject even after a previous overwrite.
@@ -39,7 +38,7 @@ Independent format correctness does not follow from a round-trip import alone.
 Choose the native node through dock_node_apply, mode:"native"; a table Calculator
 and JavaScript are not needed to write an MGD file. For a round-trip import, select the file through
 dock_storage_source, then parameters.source:{kind:"storage",server_source_ref:...}.
-Do not upload or convert it again. Save the package with a separate Save.
+Do not upload or convert it again.
 
 The stand's standard writer writes an empty set with the saved schema and a Variant field
 with integer/string/NULL subtypes. Do not declare them unsupported only because

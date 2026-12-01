@@ -51,7 +51,7 @@ Reconfiguration keeps the roles and input 0/output 0 of the same node.
 `output_mode:"replace"` changes the field; add keeps it and creates `_Replace`.
 The `_Replaced` flag is boolean. other.null also changes an original NULL, and the flag is true.
 Unspecified fields, rules, and output_mode are kept. To execute again:
-parameters={}, inputs=[], mappings=[] with the previous mode. For column order,
-set a complete output mapping with autosync=false. Execute, read the table,
-and save the package.
+parameters={}, inputs=[], mappings=[] with the previous mode. Apply the requested column layout through output mapping. Execute and verify the port summary.
 <!-- /mode -->
+
+Change output mappings only when requested. For an explicit order, list every retained field in `mappings[].fields` using its configured name. Preserve native autosync unless the user explicitly requests an `autosync` value.

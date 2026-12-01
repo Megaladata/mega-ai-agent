@@ -23,7 +23,7 @@ export function lgdExportReadback({node,phases}){
 }
 export function createLgdExportNodeSupport({targetOrigin,targetBuild,storageDirectories=null}){
  let storageContinuation=null;
- const nodeApplyHandlers=new Map([['exports.lgd',{revision:'lgd-export-v1-candidate',fileOutput:true,modes:['native'],parameter_schema:lgdExportParametersSchema,
+ const nodeApplyHandlers=new Map([['exports.mgd',{revision:'lgd-export-v1-candidate',fileOutput:true,modes:['native'],parameter_schema:lgdExportParametersSchema,
   validate:(p,m,r)=>validateLgdExportParameters(p,m,r,storageDirectories),configurationReadback:lgdExportReadback,configure:(ctx,p,drivers)=>drivers.configureExport(ctx,p.lgd_export??{})}]]);
  return {nodeApplyHandlers,nodeApplyDriverFactory:options=>{
   const {operation,execute,onRecord,now,receiptOptions,artifactStore}=options;

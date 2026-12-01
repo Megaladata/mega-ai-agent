@@ -106,10 +106,10 @@ export function createCandidateNodeSupport(config) {
   ['transform.calculator',variables0],
   ['imports.text',variables0],
   ['imports.excel',variables0],
-  ['imports.lgd',variables0],
+  ['imports.mgd',variables0],
   ['exports.text',variables0],
   ['exports.excel',variables0],
-  ['exports.lgd',variables0],
+  ['exports.mgd',variables0],
   ['integration.rest_request',variables0],
   ['transform.filter_data',control0],
   ['transform.sorting',control0],
@@ -141,9 +141,9 @@ export function createCandidateNodeSupport(config) {
   }
   if(type==='variables.to_table')return variablesToTable.nodeApplyDriverFactory(options);
   if(type==='research.quality')return quality.nodeApplyDriverFactory(options);
-  if(type==='imports.lgd')return lgdImport.nodeApplyDriverFactory(options);
+  if(type==='imports.mgd')return lgdImport.nodeApplyDriverFactory(options);
   if(type==='imports.database')return databaseImport.nodeApplyDriverFactory(options);
-  if(type==='exports.lgd')return lgdExport.nodeApplyDriverFactory(options);
+  if(type==='exports.mgd')return lgdExport.nodeApplyDriverFactory(options);
   if(type==='trees.from_table')return tableTree.nodeApplyDriverFactory(options);
   if(type==='trees.to_json')return treeJson.nodeApplyDriverFactory(options);
   if(type==='transform.ungroup_data')return ungroup.nodeApplyDriverFactory(options);

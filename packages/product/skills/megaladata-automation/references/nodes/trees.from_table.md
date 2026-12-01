@@ -17,7 +17,7 @@ schema and instances with types, not only the final JSON string.
 
 A new node requires the whole structure. For an existing node, parameters:{} keeps it;
 an explicit nodes list replaces the whole list. Done confirms the settings, and Execute is a new
-execution and read. Save the package separately after the reads. Do not repeat an unknown
+execution and read. Do not repeat an unknown
 effect. XSD, arbitrary arrays, grouping, and variables
 are refused before the UI changes. An empty input is not supported yet.
 

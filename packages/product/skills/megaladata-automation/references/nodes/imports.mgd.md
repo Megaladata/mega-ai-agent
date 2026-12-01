@@ -1,7 +1,7 @@
 # MGD import
 
 <!-- mode: native -->
-Get parameter_schema through dock_action_describe(node_types:["imports.lgd"]).
+Get parameter_schema through dock_action_describe(node_types:["imports.mgd"]).
 Use source from a completed attachment delivery. By default set lgd_import.checksum="verify".
 Mode native. A new node has no table inputs and has table output 0.
 Keep names, captions, types, kinds, order, and NULL versus an empty string.

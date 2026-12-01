@@ -28,9 +28,8 @@ Each `fields` item replaces the complete set of transformations of that field;
 to remove one feature, list every transformation of that field that should remain.
 An unspecified second field is kept. On an existing node, `parameters:{}`
 keeps the settings, and `transformations:[]` clears only the specified field.
-Set the output order through `mappings` of output 0 with `autosync:false` and a complete
-`fields` list, addressing the final names as `source:{kind:"configured_field",name:"ISOYear"}`.
-Use `finish:"execute"`, `read.ports:[0]`; run Save separately.
+For a requested output order, list all fields on output 0 by their final names, for example `source:{kind:"configured_field",name:"ISOYear"}`.
+Use `finish:"execute"`, `read.ports:[0]`.
 The end of an ISO week (`iso_week_end`) is unavailable because of a Megaladata platform error:
 when that is requested, report the limit and do not substitute a calculated value.
 For date CSV, use the format and separators from the [export rules](exports.text.md).
@@ -39,3 +38,5 @@ For date CSV, use the format and separators from the [export rules](exports.text
 
 Year/quarter/month/day/hour, period bounds, ISO year/week/Monday, date strings (`string_*`). `iso_week_end` is unavailable because of a Megaladata error: report the limit without substituting a calculation.
 <!-- /mode -->
+
+Change output mappings only when requested. For an explicit order, list every retained field in `mappings[].fields` using its configured name. Preserve native autosync unless the user explicitly requests an `autosync` value.

@@ -306,17 +306,16 @@ the actual file after Execute; it has no data ports on the output. Compare the
 destination and the format with the task. Done and Close do not confirm the
 file.
 
-Save the finished package at the end through `package.save_checkpoint` and
+When requested, save the finished package through `package.save_checkpoint` and
 wait for the receipt. When editing a local `.mgp` and the user did not name a
 save path, use the full `workspace.package_ref.path` of the agent's own
 uploaded copy. `conflict_policy: replace` is allowed only for overwriting that
 copy. If a path was given, the previous overwrite rules apply. In the reply,
 name the full server path and say that the local file was not changed.
-If `dock_saved_package_state` reports `modified:true`,
-perform its next save step for the same owned package with a new ID before
-finishing. Do not discard the changes and do not repeat a reopen to clear a
-dirty state. An intermediate save is for a user request or before a risk of
-losing work. Use `package.save_as` with reopen when a reopen is requested.
+If a requested Save remains incomplete and `dock_saved_package_state` reports
+`modified:true`, perform its next save step for the same owned package with a
+new ID. Do not discard the changes and do not repeat a reopen to clear a
+dirty state. Use an intermediate checkpoint to switch from a sample when the user requests a calculation over the full file. Use `package.save_as` with reopen when a reopen is requested.
 `package_saved:false` on a node describes the boundary of `node.apply` and
 does not require an extra save. Do not assign a currency to the data unless it
 is stated. Full receipts and diagnostics are stored locally; result
@@ -367,3 +366,7 @@ Report a known limit (Excel is 1–64 columns per node; a profile `anomalies`
 warning) before `megaladata_dock_node_apply` and ask for a region or a decision.
 Do not create an empty or incomplete import "to check", and do not save an extra
 node; save the package when the user asked for it.
+
+To read an active output, pass the existing node reference and read options. Omit formulas, mappings, and finish. Use `execution:"execute"` after an external source changes.
+
+For [step-by-step work](../SKILL.md#step-by-step-work), the default read is `read.sample_rows:0` for the schema and row count. Follow the node card's read settings when it specifies a different read. Export or save the final package only when requested. A full-file calculation can use an intermediate checkpoint to switch from a sample. Save after collecting the report values because Save can reset active outputs.

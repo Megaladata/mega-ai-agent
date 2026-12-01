@@ -31,7 +31,7 @@ Change an existing node in place; omitted settings are kept.
 the trained count does not change. Without a cap, P Factor fields remain: extra scores are NULL,
 and loadings are 0. A cap physically removes the extra fields of both ports. Read the full ports:
 0 is the factors and the source fields, 1 is ColumnName/ColumnDisplayName and the loadings.
-The handler fixes the order. Export the needed CSVs and save the package.
+The handler fixes the order. Export the requested CSVs.
 For Varimax/Quartimax set `rotation:"varimax"`/`"quartimax"` (Kaiser).
 Omitting `rotation` on existing keeps the value; readback shows the actual one.
 <!-- /mode -->
@@ -44,5 +44,5 @@ For the same trained node: `mode:"apply"`, `target.kind:"existing"`,
 Settings, roles, rotation, and the cap are kept; the wizard closes with cancel,
 and Teach is not called. A new node and editing parameters in apply are forbidden.
 Read `read.ports:[0,1]` completely: 0 is the new scores, 1 is the previous loadings.
-After Save/reopen, use apply again. Export both tables and save the package.
+After Save/reopen, use apply again. Export the requested tables.
 <!-- /mode -->

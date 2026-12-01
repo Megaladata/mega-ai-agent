@@ -11,7 +11,9 @@ yourself and do not invent them; on an error, pass the exact Megaladata error te
 
 `dock_node_apply`: `target.type:"programming.python"`, `mode:"script"`,
 the table goes to input 0 (`inputs`), `finish:"execute"`, `read.ports:[0]`,
-`read.sample_rows` up to 100. Parameters:
+`read.sample_rows` up to 100. For a direct variable connection, pass a `variable_inputs` entry with `kind:"variables"`, `input:0`, the source node reference, and its variable output index. Leave `mappings:[]` for automatic mapping. In the script, import `InputVariables` from `builtin_data` and read a variable by name, for example `InputVariables.Items["Threshold"].Value`.
+
+Pass code and schema settings in parameters:
 - `source_text` is the whole code verbatim, LF lines; pass a `.py` file unchanged
   (up to 2048 characters and 128 lines);
 - `schema_mode:"code"` turns on "Allow output columns to be formed from
@@ -41,7 +43,7 @@ An existing node: `parameters:{}` with `finish:"execute"` runs the saved
 code; replacing the code is `source_text` and `expected_source_sha256` from readback.
 
 Not supported: installing packages, network, files, subprocesses, environments (PY_ENV,
-venv), input variables, extra ports, `read.coverage:"full"`.
+venv), extra ports, `read.coverage:"full"`.
 Import only builtin_data, builtin_pandas_utils, pandas, numpy, and
 computational modules of the standard library (math, cmath, datetime, decimal,
 fractions, statistics, re, json, itertools, functools, collections, random).

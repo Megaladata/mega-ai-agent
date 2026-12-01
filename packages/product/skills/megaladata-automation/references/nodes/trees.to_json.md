@@ -7,7 +7,7 @@ Mode serialize: exclude_root=true, pretty=false, keys=names, multi_row=false,
 datetime=iso8601. This is one object root and one repeated branch of objects;
 the datetime field keeps the platform setting, but dates are not in the first slice.
 
-Output 0 is a table with one JSON string. Read the string completely; a string
+Output 0 is a table with one JSON string. Read the string completely with `sample_rows:1`; a string
 preview that is truncated does not prove that the data was kept. The array order,
 numbers, Boolean, null, an empty string, and decoded Unicode, quotes, and line breaks are kept.
 Int64 must not be rounded through JS Number. Different allowed JSON escape sequences
@@ -19,7 +19,7 @@ null; the original absence can no longer be recovered.
 For a new node, set all five parameters. For an existing node, parameters:{}
 keeps the settings; an explicit patch keeps omitted parameters. There is no ML training
 in the declared contract; Execute recomputes the current input. Separate train/apply
-are not declared until they are observed. Save after the read; a cold reopening separately checks
+are not declared until they are observed. A cold reopening separately checks
 the settings and a fresh result. Root arrays, splitting, formatting,
 captions instead of names, dates, Variant, and variables are refused before mutation for now.
 

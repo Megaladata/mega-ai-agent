@@ -170,6 +170,8 @@ const table = sqliteTable("session", {
 
 ## Mega AI Agent: module map and current state
 
+- Scenario editing in 0.4.x is stepwise. Treat manual edits between turns as the current graph, perform the requested step, verify runnable changes, and save the final package on request. Preserve fail-closed ownership and recovery checks.
+
 - In `megaladata-cli`, implement the [standalone CLI design](docs/superpowers/specs/2026-09-17-megaladata-cli-standalone-design.md), starting from `c37913ab5`. Desktop and CLI own independent backend v1 processes and profiles. The earlier shared-service CLI design is historical; do not introduce service discovery, client leases, or Desktop profile migration.
 - Standalone executable: `mega-ai-agent-cli`; keep the GUI launcher `mega-ai-agent`. Track implementation and checks in the design's progress section and [standalone runbook](docs/testing/mega-ai-agent/standalone-cli.md).
 

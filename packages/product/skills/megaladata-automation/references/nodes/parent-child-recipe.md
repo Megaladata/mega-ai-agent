@@ -71,5 +71,4 @@ is enough; [Tree to JSON](trees.to_json.md) is needed only when serializing
 a tree port. Do not create a technical wrapper, and do not drop children arrays.
 
 On NODE_EXECUTION_FAILED, pass the exact text with the id list, and stop
-calculation and export; do not create a partial tree. Save the configured package
-with a normal Save, then finish with an explicit refusal. Do not fix the input data.
+calculation and export; do not create a partial tree. Briefly report the reason for the refusal. Do not fix the input data.

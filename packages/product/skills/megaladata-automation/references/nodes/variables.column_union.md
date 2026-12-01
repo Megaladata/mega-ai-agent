@@ -12,7 +12,7 @@ The complete native VariablesForm is read: name, caption, type, typed value.
 Order: input 0, then 1, then a connected 2. Native names are unique:
 a0/a0/a1 → a0/a1/a2, title → title_1; read the actual names, and captions have no numbering.
 Integer/real/string/boolean, up to 128 variables; a typed NULL is distinct
-from an empty string, false, and zero. After the read, `package.save_checkpoint`.
+from an empty string, false, and zero.
 Change a source with its own type. In a `variables.calculator` patch, pass
 only the `parameters.expressions` that change:
 `target:{kind:"existing",name:"saved_name"},formula:"new_expression"`.
@@ -51,7 +51,7 @@ To disconnect only the third link: the same existing NodeRef,
 `parameters:{column_union:{mapping:"automatic",disconnect_input:2}}`,
 `variable_inputs:[]`, `inputs:[]`, `mappings:[]`, `finish:"execute"`, and the read above.
 The port remains; an empty list WITHOUT disconnect_input keeps every link.
-Read the whole new output and save the package. At most three different sources;
+Read the requested output. At most three different sources;
 control, a fourth input, builtin creation, and separate port editors are forbidden.
 When the inputs change, the runtime once chooses "Delete and continue" for the exact
 native question; after the same Yes and the exact warning "Continue anyway"

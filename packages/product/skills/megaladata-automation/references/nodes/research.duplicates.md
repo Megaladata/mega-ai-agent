@@ -16,6 +16,6 @@ ContradictionGroup integer. An unmarked number is NULL; group numbers start
 at 1. Group identity is the set of rows, not its number across packages.
 
 Empty and single-row inputs keep the complete source and service schema.
-Check every row and field, port 0; run Save separately. Mapping overrides
+Check port 0. Mapping overrides
 and automatic contradiction resolution are not supported.
 <!-- /mode -->

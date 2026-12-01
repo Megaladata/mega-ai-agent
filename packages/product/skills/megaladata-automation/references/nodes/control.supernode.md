@@ -18,8 +18,7 @@ Do not repeat an unknown navigation mutation; reconcile the same operation_id.
 Finish the inner Calculator first with `finish:"done"` and no read
 (`read.ports:[]`, `sample_rows:0`). Formulas belong only to it. Build the body
 through to OutputNode first; execute and read the parent Supernode after leaving.
-For field order, set a complete output mapping, `autosync:false`: configured_field
-for every kept field, including the new one, in the required order.
+Change Calculator output mappings only when requested. For an explicit order, list all retained fields, including new ones, as `configured_field` entries in `mappings[].fields`. Preserve native autosync unless the user supplies an `autosync` value.
 Output link: request `control.supernode_output`, mode `tabular_boundary`;
 apply on ITS existing ref, `inputs:[{source:<Calculator>,output:0,input:0}]`,
 `parameters:{}`, `mappings:[]`, `finish:"done"`, no read. This type is not created,
@@ -29,7 +28,7 @@ Leave: `dock_prepare` with the current workflow_ref and
 `graph_navigation:{direction:"leave"}`. Observe the parent graph: the previous refs
 are no longer valid. Execute the SAME Supernode with its mode, `parameters:{}`,
 `inputs:[]`, `mappings:[]`, `finish:"execute"`, `read.ports:[0]`.
-`dock_node_read` rereads from the local receipt. Save after the last read.
+`dock_node_read` rereads from the local receipt.
 Nested or recursive Supernodes, compose/expand, extra ports,
 trees, output variables, a mixed boundary, Condition/Loop, service links, and training are not supported.
 
@@ -41,8 +40,7 @@ With a second apply on the SAME node, `parameters:{}`, `finish:"done"`, connect 
 import to input 0. Optional inputs are not supported.
 Inside: InputNode table output 0 → Calculator table input 0 → OutputNode.
 After InputNode, the mapping check is deferred until the wizard: after an apply refusal,
-reconfigure the same existing Calculator by its fresh ref; do not create a new one. Keep source fields in their original order,
-and put the new field at the end. When the source changes, change only the file of the previous import,
+reconfigure the same existing Calculator by its fresh ref; do not create a new one. When the source changes, change only the file of the previous import,
 then execute the same Supernode. Variables are not supported in this mode.
 <!-- /mode -->
 

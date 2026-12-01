@@ -9,8 +9,7 @@ not its nested workflow. Do not enter the Loop: the graph belongs to the Superno
 Body: `control.supernode` / `tabular_boundary`, a required table input 0,
 and table output 0. Connect an import for the schema. Enter through
 `dock_prepare.graph_navigation`, then get fresh refs. Inside: InputNode → handler
-→ the existing OutputNode (`control.supernode_output`). For Calculator, set
-every output field explicitly in the required order, `autosync:false` (a new field is placed first by native).
+→ the existing OutputNode (`control.supernode_output`). Change Calculator output mappings only when requested. List all fields in `mappings[].fields` for an explicit order. Preserve native autosync unless the user supplies an `autosync` value.
 For REST API, table input 0 means native port 2, and the response is output 0;
 one request per row. Return to the parent workflow and observe the graph again.
 
@@ -60,7 +59,6 @@ after Done. Parallel, ignore_errors, and a custom configuration are off.
 The body stays live: edit the source Supernode and execute the same Loop; the body
 instance itself is not activated. `parameters:{}` is not supported for configuring
 the Loop: pass the full parameters again, or use `dock_node_read` with a new operation_id
-and the source_operation_id of a successful Execute. After the full read, execute Export,
-then a normal Save. A postcondition or reverse matching, fixed_count/group_keys,
+and the source_operation_id of a successful Execute. Export only when requested. A postcondition or reverse matching, fixed_count/group_keys,
 parallel, ignore_errors, external components, mixed, extra, or tree ports,
 output variables, nested Supernodes, and bodies of another type are not supported.
