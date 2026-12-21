@@ -8,7 +8,8 @@
   },
   "scripts": {
     "typecheck": "tsgo --noEmit -p tsconfig.web.json && tsgo --noEmit -p tsconfig.shell.json",
-    "build": "bun run script/build.ts"
+    "build": "bun run script/build.ts",
+    "build:release": "bun run script/build-release.ts"
   },
   "dependencies": {
     "effect": "catalog:"
