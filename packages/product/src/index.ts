@@ -13,6 +13,7 @@ export const Product = Object.freeze({
   updateFeed: null as string | null,
   updateGithub: null as { api: string; download: string } | null,
   changelogFeed: null as string | null,
+  documentation: "https://github.com/Megaladata/mega-ai-agent#readme",
   support: "https://github.com/Megaladata/mega-ai-agent/issues",
   artifactName: "mega-ai-agent-${os}-${arch}.${ext}",
   connection: Object.freeze({ url: "https://agent.megaladata.com/app/", username: "user" }),
