@@ -181,6 +181,7 @@ For the operations below, use the named standard node and mode. Do not replace t
 | Named Excel sheet import | `imports.excel`, `xlsx` | 1–12 columns, 1–10 header rows, exact `excel.sheet_name`. |
 | Excel workbook export | `exports.excel`, `xlsx` | New `.xlsx`, `overwrite:"reject"`. |
 | JSON tree and tree to table | `trees.from_json` / `trees.to_table` | Flat repeated records only. Nested containers are refused. |
+| SOAP/WSDL | `integration.soap_request`, `operation` | Read [SOAP request](references/nodes/integration.soap_request.md) before configuring. |
 
 Stratified, biased, and uniform-random sampling are not supported. Say so and do not substitute another algorithm. `iso_week_end` is unavailable because of a Megaladata platform error; report the limitation and do not substitute a calculated value. User-chosen logistic selection criteria and custom inclusion thresholds are not supported; do not send those parameters or silently replace the request with standard selection.
 
